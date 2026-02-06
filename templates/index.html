@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Exam Result Prediction</title>
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+<!-- Particle Background -->
+<div id="particles-js"></div>
+
+<div class="container">
+
+    <!-- ================= INPUT CARD ================= -->
+    <h2>Exam Result Prediction</h2>
+    <p class="subtitle">Predict Pass or Fail using Machine Learning</p>
+
+    <form method="POST" onsubmit="showLoader()">
+
+        <div class="input-group">
+            <i class="fa-solid fa-clock"></i>
+            <input type="number" step="any" name="study_hours"
+                   placeholder="Study Hours (0–24)" min="0" max="24" required>
+        </div>
+
+        <div class="input-group">
+            <i class="fa-solid fa-pen"></i>
+            <input type="number" step="any" name="previous_score"
+                   placeholder="Previous Exam Score (0–100)" min="0" max="100" required>
+        </div>
+
+        <button type="submit" class="predict-btn">
+            <i class="fa-solid fa-chart-line"></i> Predict Result
+        </button>
+
+    </form>
+
+    <!-- Loader -->
+    <div class="loader" id="loader"></div>
+
+    <!-- Disclaimer -->
+    <p style="font-size:12px; color:#666; margin-top:15px;">
+        ⚠️ This prediction is for educational purposes only.
+    </p>
+
+    <!-- ================= RESULT CARD ================= -->
+    {% if prediction %}
+    <div class="result-card">
+
+        <!-- Result Header -->
+        <div class="result-header {% if prediction == 'PASS' %}pass{% else %}fail{% endif %}">
+            {% if prediction == 'PASS' %}
+                <i class="fa-solid fa-circle-check"></i>
+            {% else %}
+                <i class="fa-solid fa-circle-xmark"></i>
+            {% endif %}
+            <span>{{ prediction }}</span>
+        </div>
+
+        <!-- Result Body -->
+        <div class="result-body">
+            <p><strong>Pass Probability:</strong> {{ probability }}</p>
+            <p><strong>Reason:</strong> {{ reason }}</p>
+            <p><strong>Suggestion:</strong> {{ suggestion }}</p>
+
+            <!-- Confidence Bar -->
+            <div class="progress-container">
+                <div class="progress-bar"
+                     style="width: {{ probability * 100 }}%;">
+                </div>
+            </div>
+        </div>
+
+    </div>
+    {% endif %}
+
+</div>
+
+<!-- Loader Script -->
+<script>
+    function showLoader() {
+        document.getElementById("loader").style.display = "block";
+    }
+</script>
+<!-- Particles JS -->
+<script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+
+<script>
+particlesJS("particles-js", {
+  "particles": {
+    "number": {
+      "value": 50,
+      "density": {
+        "enable": true,
+        "value_area": 800
+      }
+    },
+    "color": {
+      "value": "#ffffff"
+    },
+    "opacity": {
+      "value": 0.3
+    },
+    "size": {
+      "value": 3
+    },
+    "move": {
+      "enable": true,
+      "speed": 1
+    },
+    "line_linked": {
+      "enable": false
+    }
+  },
+  "interactivity": {
+    "events": {
+      "onhover": {
+        "enable": false
+      },
+      "onclick": {
+        "enable": false
+      }
+    }
+  },
+  "retina_detect": true
+});
+</script>
+
+</body>
+</html>

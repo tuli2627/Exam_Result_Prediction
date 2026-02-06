@@ -1,0 +1,242 @@
+/* Particle background */
+#particles-js {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    z-index: -1;
+}
+
+* {
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    background: 
+        linear-gradient(
+            rgba(0, 0, 0, 0.45),
+            rgba(0, 0, 0, 0.45)
+        ),
+        url("/static/bg.jpg");
+        
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    height: 100vh;
+    margin: 0;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.container {
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(10px);
+    padding: 45px;          /* increased inner space */
+    width: 450px;           /* increased card width */
+    border-radius: 18px;    /* slightly smoother corners */
+    box-shadow: 0 18px 45px rgba(0,0,0,0.35);
+}
+
+
+
+
+h2 {
+    text-align: center;
+    margin-bottom: 10px;
+    color: #333;
+}
+
+p.subtitle {
+    text-align: center;
+    color: #777;
+    font-size: 14px;
+    margin-bottom: 25px;
+}
+
+input {
+    width: 100%;
+    padding: 12px;
+    margin: 12px 0;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-size: 14px;
+}
+
+input:focus {
+    border-color: #667eea;
+    outline: none;
+}
+
+.predict-btn {
+    width: 100%;
+    padding: 12px;
+    background: #667eea;
+    border: none;
+    color: white;
+    font-size: 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.predict-btn:hover {
+    background: #5a67d8;
+}
+
+.predict-btn:active {
+    transform: scale(0.96);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2) inset;
+}
+
+
+button:hover {
+    background: #5a67d8;
+}
+
+.result {
+    margin-top: 25px;
+    padding: 15px;
+    border-radius: 10px;
+    text-align: center;
+    font-weight: bold;
+}
+
+.pass {
+    background: #e6fffa;
+    color: #0f766e;
+    border: 1px solid #38b2ac;
+}
+
+.fail {
+    background: #fff5f5;
+    color: #c53030;
+    border: 1px solid #fc8181;
+}
+
+.prob {
+    font-size: 14px;
+    margin-top: 5px;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+/* Loading spinner */
+.loader {
+    display: none;
+    margin: 20px auto;
+    border: 6px solid #e5e7eb;
+    border-top: 6px solid #667eea;
+    border-radius: 50%;
+    width: 45px;
+    height: 45px;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+/* Confidence bar */
+.progress-container {
+    background: #e5e7eb;
+    border-radius: 10px;
+    height: 12px;
+    margin-top: 10px;
+    overflow: hidden;
+}
+
+.progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, #38b2ac, #667eea);
+    width: 0%;
+    transition: width 1s ease-in-out;
+}
+.input-group {
+    position: relative;
+    margin: 15px 0;
+}
+
+.input-group i {
+    position: absolute;
+    top: 50%;
+    left: 12px;
+    transform: translateY(-50%);
+    color: #667eea;
+    font-size: 16px;
+}
+
+.input-group input {
+    padding-left: 40px;
+}
+.result-icon {
+    font-size: 36px;
+    margin-bottom: 10px;
+    display: block;
+}
+/* =========================
+   RESULT SEPARATE CONTAINER
+========================= */
+
+.result-card {
+    margin-top: 30px;
+    border-radius: 15px;
+    overflow: hidden;
+    animation: slideUp 0.8s ease;
+    box-shadow: 0 12px 35px rgba(0,0,0,0.25);
+}
+
+/* Header */
+.result-header {
+    padding: 18px;
+    color: white;
+    font-size: 20px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.result-header.pass {
+    background: linear-gradient(90deg, #22c55e, #16a34a);
+}
+
+.result-header.fail {
+    background: linear-gradient(90deg, #ef4444, #b91c1c);
+}
+
+/* Body */
+.result-body {
+    background: white;
+    padding: 20px;
+    font-size: 14px;
+    color: #333;
+}
+
+.result-body p {
+    margin: 10px 0;
+}
+
+/* Animation */
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
